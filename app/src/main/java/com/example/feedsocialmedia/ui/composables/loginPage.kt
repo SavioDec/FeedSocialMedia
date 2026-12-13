@@ -29,9 +29,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
 
+/**
+ * UI layer: the login screen.
+ *
+ * It only renders the state exposed by the ViewModel and forwards user events to it.
+ * When the ViewModel reports that the credentials are valid, [onLoginSuccess] tells the
+ * navigation layer (MainActivity) to leave this screen.
+ */
 @Preview
 @Composable
-fun LoginPage(viewModel: LoginPAgeViewModel = viewModel()) {
+fun LoginPage(
+    viewModel: LoginPAgeViewModel = viewModel(),
+    onLoginSuccess: () -> Unit = {},
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     Scaffold { innerPadding ->
         Column(
@@ -44,9 +54,7 @@ fun LoginPage(viewModel: LoginPAgeViewModel = viewModel()) {
         ) {
             OutlinedTextField(
                 value = state.email,
-//                onValueChange = {
-//                    viewModel.onEmailChange(it)
-//                }
+                // Method reference, equivalent to { viewModel.onEmailChange(it) }
                 onValueChange = viewModel::onEmailChange,
                 supportingText = {
                     state.emailErrorMessage?.let{
@@ -60,10 +68,19 @@ fun LoginPage(viewModel: LoginPAgeViewModel = viewModel()) {
             OutlinedTextField(
                 value = state.password,
                 onValueChange = viewModel::onPasswordChange,
+                supportingText = {
+                    state.passwordErrorMessage?.let {
+                        Text(it, color = Color.Red)
+                    }
+                },
+                isError = state.passwordErrorMessage != null,
                 visualTransformation = PasswordVisualTransformation('*')
             )
             Spacer( modifier = Modifier.size(8.dp))
-            FilledTonalButton(onClick = viewModel::login) {
+            FilledTonalButton(onClick = {
+                // login() validates the form and returns true only when every field is valid
+                if (viewModel.login()) onLoginSuccess()
+            }) {
                 Text("Login")
             }
         }
@@ -75,6 +92,7 @@ class LoginPAgeViewModel: ViewModel() {
         val email: String = "",
         val password: String = "",
         val emailErrorMessage: String? = null,
+        val passwordErrorMessage: String? = null,
     )
 
     val uiState: StateFlow<UiState>
@@ -91,17 +109,24 @@ class LoginPAgeViewModel: ViewModel() {
         }
     }
 
-    fun login() {
-        if ( !uiState.value.email.contains('@')){
-            uiState.update {
-                it.copy(emailErrorMessage = "Email inválido")
-            }
-            return
-        }
+    /**
+     * Validates both fields, publishes the error messages to the UI and
+     * returns true only when the form is valid.
+     */
+    fun login(): Boolean {
+        val current = uiState.value
+        val emailError = if (current.email.contains('@')) null else "Invalid email"
+        val passwordError =
+            if (current.password.length >= MIN_PASSWORD_LENGTH) null
+            else "Password must have at least $MIN_PASSWORD_LENGTH characters"
 
         uiState.update {
-            it.copy(emailErrorMessage = null)
+            it.copy(emailErrorMessage = emailError, passwordErrorMessage = passwordError)
         }
+        return emailError == null && passwordError == null
     }
 
+    private companion object {
+        const val MIN_PASSWORD_LENGTH = 6
+    }
 }

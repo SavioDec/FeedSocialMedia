@@ -36,7 +36,11 @@ class MainActivity : ComponentActivity() {
                                PostDetailPage(postId = entry.postId)
                            }
                             is AppRoute.Login -> NavEntry(entry){
-                                LoginPage()
+                                LoginPage(onLoginSuccess = {
+                                    // Replace the whole back stack so Back never returns to Login
+                                    backStack.clear()
+                                    backStack.add(AppRoute.Home)
+                                })
                             }
                         }
                     }

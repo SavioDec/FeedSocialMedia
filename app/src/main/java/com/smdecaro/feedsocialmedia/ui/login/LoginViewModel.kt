@@ -1,15 +1,18 @@
 package com.smdecaro.feedsocialmedia.ui.login
 
 import androidx.lifecycle.ViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
 /**
  * ViewModel for the login screen: holds the form state and validates the credentials.
  * It survives configuration changes and knows nothing about Compose.
  */
-class LoginViewModel: ViewModel() {
+@HiltViewModel
+class LoginViewModel @Inject constructor() : ViewModel() {
     data class UiState(
         val email: String = "",
         val password: String = "",

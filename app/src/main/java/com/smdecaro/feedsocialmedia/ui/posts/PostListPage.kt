@@ -20,7 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.smdecaro.feedsocialmedia.domain.model.Post
 import com.smdecaro.feedsocialmedia.ui.common.SuspendState
 
@@ -29,7 +29,7 @@ import com.smdecaro.feedsocialmedia.ui.common.SuspendState
 @Composable
 fun PostListPage(
     onPostClick: (Post) -> Unit,
-    viewModel: PostListViewModel = viewModel(factory = PostListViewModel.Factory),
+    viewModel: PostListViewModel = hiltViewModel(),
 ) {
     val state = viewModel.state
 

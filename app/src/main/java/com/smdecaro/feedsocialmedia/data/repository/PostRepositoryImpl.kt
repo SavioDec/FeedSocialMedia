@@ -7,12 +7,15 @@ import com.smdecaro.feedsocialmedia.domain.model.PostDetail
 import com.smdecaro.feedsocialmedia.domain.repository.PostRepository
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import javax.inject.Inject
 
 /**
  * Data layer: the [PostRepository] implementation that reads from the network.
  * It calls the API, maps the DTOs to domain models and hides every network detail.
  */
-class PostRepositoryImpl(private val api: JsonPlaceholderApi) : PostRepository {
+class PostRepositoryImpl @Inject constructor(
+    private val api: JsonPlaceholderApi,
+) : PostRepository {
 
     override suspend fun getPosts(): List<Post> = api.getPosts().map { it.toDomain() }
 

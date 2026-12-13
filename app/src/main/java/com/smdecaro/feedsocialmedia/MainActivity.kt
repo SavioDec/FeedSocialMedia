@@ -45,7 +45,10 @@ class MainActivity : ComponentActivity() {
                                })
                            }
                            is AppRoute.PostDetail -> NavEntry(entry) {
-                               PostDetailPage(postId = entry.postId)
+                               PostDetailPage(
+                                   postId = entry.postId,
+                                   onBack = { backStack.removeLastOrNull() },
+                               )
                            }
                             is AppRoute.Login -> NavEntry(entry){
                                 LoginPage(onLoginSuccess = {

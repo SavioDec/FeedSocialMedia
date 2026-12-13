@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">FeedSocialMedia</string>
+
+    <!-- Login -->
+    <string name="login_email_label">E-mail</string>
+    <string name="login_password_label">Senha</string>
+    <string name="login_button">Entrar</string>
+    <string name="login_error_invalid_email">E-mail inválido</string>
+    <string name="login_error_password_too_short">A senha deve ter pelo menos %1$d caracteres</string>
+
+    <!-- Post list -->
+    <string name="posts_title">Posts</string>
+    <string name="posts_empty">Ainda não há posts.</string>
+    <string name="post_list_header">ID do usuário: %1$d • Post nº %2$d</string>
+
+    <!-- Post detail -->
+    <string name="post_detail_title">Post</string>
+    <string name="post_badge">Post nº %1$d</string>
+    <string name="navigate_back">Voltar</string>
+    <string name="comments_empty">Ainda não há comentários.</string>
+    <plurals name="comments_count">
+        <item quantity="one">%1$d comentário</item>
+        <item quantity="other">%1$d comentários</item>
+    </plurals>
+
+    <!-- Shared states -->
+    <string name="error_generic">Algo deu errado. Tente novamente.</string>
+    <string name="try_again">Tentar novamente</string>
+</resources>

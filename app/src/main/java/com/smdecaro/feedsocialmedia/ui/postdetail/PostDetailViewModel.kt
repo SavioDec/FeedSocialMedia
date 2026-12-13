@@ -1,15 +1,15 @@
 package com.smdecaro.feedsocialmedia.ui.postdetail
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import com.smdecaro.feedsocialmedia.R
 import com.smdecaro.feedsocialmedia.domain.model.PostDetail
 import com.smdecaro.feedsocialmedia.domain.repository.PostRepository
-import com.smdecaro.feedsocialmedia.ui.common.SuspendState
+import com.smdecaro.feedsocialmedia.ui.common.UiState
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,18 +19,36 @@ class PostDetailViewModel @Inject constructor(
     private val repository: PostRepository,
 ) : ViewModel() {
 
-    var state by mutableStateOf<SuspendState<PostDetail>>(SuspendState.Loading)
-        private set
+    val uiState: StateFlow<UiState<PostDetail>>
+        field = MutableStateFlow<UiState<PostDetail>>(UiState.Loading)
 
+    private var currentPostId: Int? = null
+
+    /**
+     * Called by the screen with the id taken from the navigation route.
+     * It does nothing when that post is already loaded (or loading), for example after
+     * a configuration change, so the screen does not flash the loading indicator again.
+     */
     fun loadPost(postId: Int) {
+        if (postId == currentPostId && uiState.value !is UiState.Error) return
+        currentPostId = postId
+        fetch(postId)
+    }
+
+    /** Used by the "Try again" button. */
+    fun retry() {
+        currentPostId?.let(::fetch)
+    }
+
+    private fun fetch(postId: Int) {
         viewModelScope.launch {
-            state = SuspendState.Loading
-            state = try {
-                SuspendState.Success(repository.getPostDetail(postId))
+            uiState.value = UiState.Loading
+            uiState.value = try {
+                UiState.Success(repository.getPostDetail(postId))
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                SuspendState.Error("Something went wrong!")
+                UiState.Error(R.string.error_generic)
             }
         }
     }

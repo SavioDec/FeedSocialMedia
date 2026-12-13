@@ -1,4 +1,4 @@
-package com.smdecaro.feedsocialmedia.ui.composables
+package com.smdecaro.feedsocialmedia.ui.posts
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -21,17 +21,20 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.smdecaro.feedsocialmedia.viewmodel.PostListPageViewModel
-import com.smdecaro.feedsocialmedia.SuspendState
+import com.smdecaro.feedsocialmedia.domain.model.Post
+import com.smdecaro.feedsocialmedia.ui.common.SuspendState
 
+/** UI layer: the feed screen. It renders the ViewModel state and reports clicks upward. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PostListPage(onPostClick: (PostListItem) -> Unit) {
-    val viewModel: PostListPageViewModel = viewModel()
+fun PostListPage(
+    onPostClick: (Post) -> Unit,
+    viewModel: PostListViewModel = viewModel(factory = PostListViewModel.Factory),
+) {
     val state = viewModel.state
 
     LaunchedEffect(Unit) {
-        viewModel.downloadPosts()
+        viewModel.loadPosts()
     }
 
     Scaffold(
@@ -42,7 +45,7 @@ fun PostListPage(onPostClick: (PostListItem) -> Unit) {
                 actions = {
                     TextButton(
                         enabled = state !is SuspendState.Loading,
-                        onClick = viewModel::downloadPosts
+                        onClick = viewModel::loadPosts
                     ) {
                         Text("Retry")
                     }
@@ -80,7 +83,7 @@ fun PostListPage(onPostClick: (PostListItem) -> Unit) {
 }
 
 @Composable
-private fun PostListTile(post: PostListItem, onClick: () -> Unit) {
+private fun PostListTile(post: Post, onClick: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -94,19 +97,9 @@ private fun PostListTile(post: PostListItem, onClick: () -> Unit) {
         )
         Text(post.title, style = MaterialTheme.typography.titleLarge)
         Text(
-            post.subtitle,
+            post.body,
             maxLines = 3
         )
         HorizontalDivider()
     }
 }
-
-
-
-data class PostListItem(
-    val id: String,
-    val userId: String,
-    val title: String,
-    val subtitle: String,
-)
-

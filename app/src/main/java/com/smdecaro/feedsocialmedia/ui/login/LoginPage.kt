@@ -1,4 +1,4 @@
-package com.smdecaro.feedsocialmedia.ui.composables
+package com.smdecaro.feedsocialmedia.ui.login
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,7 +23,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.smdecaro.feedsocialmedia.viewmodel.LoginViewModel
 
 
 /**

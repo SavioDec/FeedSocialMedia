@@ -1,4 +1,4 @@
-package com.smdecaro.feedsocialmedia.viewmodel
+package com.smdecaro.feedsocialmedia.ui.login
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

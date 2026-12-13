@@ -1,4 +1,4 @@
-package com.smdecaro.feedsocialmedia.ui.composables
+package com.smdecaro.feedsocialmedia.ui.postdetail
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,18 +22,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.smdecaro.feedsocialmedia.viewmodel.PostDetailPageViewModel
-import com.smdecaro.feedsocialmedia.SuspendState
+import com.smdecaro.feedsocialmedia.domain.model.Comment
+import com.smdecaro.feedsocialmedia.ui.common.SuspendState
 
 
+/** UI layer: the post detail screen with the post and its comment thread. */
 @Composable
-
-fun PostDetailPage(viewModel: PostDetailPageViewModel = viewModel(), postId: String) {
+fun PostDetailPage(
+    postId: Int,
+    viewModel: PostDetailViewModel = viewModel(factory = PostDetailViewModel.Factory),
+) {
 
     val state = viewModel.state
 
     LaunchedEffect(postId) {
-        viewModel.fetchPost(postId)
+        viewModel.loadPost(postId)
     }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -73,13 +76,13 @@ fun PostDetailPage(viewModel: PostDetailPageViewModel = viewModel(), postId: Str
                                         .padding(16.dp)
                                 ) {
                                     Badge {
-                                        Text("Post #${postDetail.id}")
+                                        Text("Post #${postDetail.post.id}")
                                     }
                                     Text(
-                                        postDetail.title,
+                                        postDetail.post.title,
                                         style = MaterialTheme.typography.titleLarge
                                     )
-                                    Text(postDetail.body)
+                                    Text(postDetail.post.body)
                                 }
                             }
                             HorizontalDivider()
@@ -103,7 +106,7 @@ fun PostDetailPage(viewModel: PostDetailPageViewModel = viewModel(), postId: Str
 }
 
 @Composable
-private fun PostCommentListTile(comment: PostComment) {
+private fun PostCommentListTile(comment: Comment) {
     OutlinedCard(
         Modifier
             .fillMaxWidth()
@@ -120,26 +123,12 @@ private fun PostCommentListTile(comment: PostComment) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(comment.title, style = MaterialTheme.typography.titleSmall)
+                Text(comment.name, style = MaterialTheme.typography.titleSmall)
                 Badge {
-                    Text(comment.commenterEmail, maxLines = 1)
+                    Text(comment.email, maxLines = 1)
                 }
             }
-            Text(comment.text)
+            Text(comment.body)
         }
     }
 }
-
-
-data class PostDetail(
-    val id: String,
-    val title: String,
-    val body: String,
-    val comments: List<PostComment>
-)
-
-data class PostComment(
-    val title: String,
-    val commenterEmail: String,
-    val text: String
-)

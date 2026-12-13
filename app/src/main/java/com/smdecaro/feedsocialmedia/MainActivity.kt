@@ -8,11 +8,13 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
-import com.smdecaro.feedsocialmedia.ui.composables.LoginPage
-import com.smdecaro.feedsocialmedia.ui.composables.PostDetailPage
-import com.smdecaro.feedsocialmedia.ui.composables.PostListPage
+import com.smdecaro.feedsocialmedia.ui.login.LoginPage
+import com.smdecaro.feedsocialmedia.ui.navigation.AppRoute
+import com.smdecaro.feedsocialmedia.ui.postdetail.PostDetailPage
+import com.smdecaro.feedsocialmedia.ui.posts.PostListPage
 import com.smdecaro.feedsocialmedia.ui.theme.FeedSocialMediaTheme
 
+/** Single Activity of the app. It owns the Navigation 3 back stack and maps each route to a screen. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,9 +30,9 @@ class MainActivity : ComponentActivity() {
                     entryProvider = { entry ->
                         when(entry) {
                            is AppRoute.Home -> NavEntry(entry) {
-                               PostListPage { post ->
+                               PostListPage(onPostClick = { post ->
                                     backStack.add(AppRoute.PostDetail(post.id))
-                               }
+                               })
                            }
                            is AppRoute.PostDetail -> NavEntry(entry) {
                                PostDetailPage(postId = entry.postId)
@@ -48,11 +50,4 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-}
-
-sealed class AppRoute {
-    data object Home : AppRoute()
-    data class PostDetail(val postId: String): AppRoute()
-
-    data object Login : AppRoute()
 }

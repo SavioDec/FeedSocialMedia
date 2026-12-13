@@ -1,14 +1,14 @@
-package com.example.feedsocialmedia.viewmodel
+package com.smdecaro.feedsocialmedia.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.feedsocialmedia.SuspendState
-import com.example.feedsocialmedia.jsonplaceholder.JSONPlaceholder
-import com.example.feedsocialmedia.ui.composables.PostComment
-import com.example.feedsocialmedia.ui.composables.PostDetail
+import com.smdecaro.feedsocialmedia.SuspendState
+import com.smdecaro.feedsocialmedia.jsonplaceholder.JSONPlaceholder
+import com.smdecaro.feedsocialmedia.ui.composables.PostComment
+import com.smdecaro.feedsocialmedia.ui.composables.PostDetail
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

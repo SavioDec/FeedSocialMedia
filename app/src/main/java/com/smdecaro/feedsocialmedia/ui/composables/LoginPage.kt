@@ -1,4 +1,4 @@
-package com.example.feedsocialmedia.ui.composables
+package com.smdecaro.feedsocialmedia.ui.composables
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,12 +21,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.update
+import com.smdecaro.feedsocialmedia.viewmodel.LoginViewModel
 
 
 /**
@@ -39,7 +36,7 @@ import kotlinx.coroutines.flow.update
 @Preview
 @Composable
 fun LoginPage(
-    viewModel: LoginPAgeViewModel = viewModel(),
+    viewModel: LoginViewModel = viewModel(),
     onLoginSuccess: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -84,49 +81,5 @@ fun LoginPage(
                 Text("Login")
             }
         }
-    }
-}
-
-class LoginPAgeViewModel: ViewModel() {
-    data class UiState(
-        val email: String = "",
-        val password: String = "",
-        val emailErrorMessage: String? = null,
-        val passwordErrorMessage: String? = null,
-    )
-
-    val uiState: StateFlow<UiState>
-        field = MutableStateFlow(UiState()) // explicit backing field
-
-    fun onEmailChange(email: String) {
-        uiState.update {
-            it.copy(email = email)
-        }
-    }
-    fun onPasswordChange(password: String) {
-        uiState.update {
-            it.copy(password = password)
-        }
-    }
-
-    /**
-     * Validates both fields, publishes the error messages to the UI and
-     * returns true only when the form is valid.
-     */
-    fun login(): Boolean {
-        val current = uiState.value
-        val emailError = if (current.email.contains('@')) null else "Invalid email"
-        val passwordError =
-            if (current.password.length >= MIN_PASSWORD_LENGTH) null
-            else "Password must have at least $MIN_PASSWORD_LENGTH characters"
-
-        uiState.update {
-            it.copy(emailErrorMessage = emailError, passwordErrorMessage = passwordError)
-        }
-        return emailError == null && passwordError == null
-    }
-
-    private companion object {
-        const val MIN_PASSWORD_LENGTH = 6
     }
 }

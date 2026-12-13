@@ -1,9 +1,9 @@
-package com.example.feedsocialmedia.jsonplaceholder
+package com.smdecaro.feedsocialmedia.jsonplaceholder
 
-import com.example.feedsocialmedia.SuspendState
-import com.example.feedsocialmedia.ui.composables.PostComment as appPostComment
-import com.example.feedsocialmedia.ui.composables.PostDetail as appPostDetail
-import com.example.feedsocialmedia.ui.composables.PostListItem as appPostListItem
+import com.smdecaro.feedsocialmedia.SuspendState
+import com.smdecaro.feedsocialmedia.ui.composables.PostComment as appPostComment
+import com.smdecaro.feedsocialmedia.ui.composables.PostDetail as appPostDetail
+import com.smdecaro.feedsocialmedia.ui.composables.PostListItem as appPostListItem
 import kotlinx.serialization.Serializable
 
 object JSONPlaceholder {

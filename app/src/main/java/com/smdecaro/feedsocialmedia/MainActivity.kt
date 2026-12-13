@@ -1,4 +1,4 @@
-package com.example.feedsocialmedia
+package com.smdecaro.feedsocialmedia
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -8,10 +8,10 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
-import com.example.feedsocialmedia.ui.composables.LoginPage
-import com.example.feedsocialmedia.ui.composables.PostDetailPage
-import com.example.feedsocialmedia.ui.composables.PostListPage
-import com.example.feedsocialmedia.ui.theme.FeedSocialMediaTheme
+import com.smdecaro.feedsocialmedia.ui.composables.LoginPage
+import com.smdecaro.feedsocialmedia.ui.composables.PostDetailPage
+import com.smdecaro.feedsocialmedia.ui.composables.PostListPage
+import com.smdecaro.feedsocialmedia.ui.theme.FeedSocialMediaTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

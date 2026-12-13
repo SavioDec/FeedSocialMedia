@@ -1,4 +1,4 @@
-package com.example.feedsocialmedia.ui.theme
+package com.smdecaro.feedsocialmedia.ui.theme
 
 import android.app.Activity
 import android.os.Build

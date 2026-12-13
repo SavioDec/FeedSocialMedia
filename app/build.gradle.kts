@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.feedsocialmedia"
+    namespace = "com.smdecaro.feedsocialmedia"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.feedsocialmedia"
+        applicationId = "com.smdecaro.feedsocialmedia"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

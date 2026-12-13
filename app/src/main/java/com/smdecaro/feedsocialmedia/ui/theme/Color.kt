@@ -1,4 +1,4 @@
-package com.example.feedsocialmedia.ui.theme
+package com.smdecaro.feedsocialmedia.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

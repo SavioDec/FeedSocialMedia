@@ -1,4 +1,4 @@
-package com.example.feedsocialmedia.ui.composables
+package com.smdecaro.feedsocialmedia.ui.composables
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -21,8 +21,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.feedsocialmedia.viewmodel.PostListPageViewModel
-import com.example.feedsocialmedia.SuspendState
+import com.smdecaro.feedsocialmedia.viewmodel.PostListPageViewModel
+import com.smdecaro.feedsocialmedia.SuspendState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

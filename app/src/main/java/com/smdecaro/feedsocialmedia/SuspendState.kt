@@ -1,4 +1,4 @@
-package com.example.feedsocialmedia
+package com.smdecaro.feedsocialmedia
 
 sealed class SuspendState<out SuccessDataType> {
     data object Loading : SuspendState<Nothing>()

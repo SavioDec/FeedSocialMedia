@@ -1,4 +1,4 @@
-package com.example.feedsocialmedia
+package com.smdecaro.feedsocialmedia
 
 import org.junit.Test
 
